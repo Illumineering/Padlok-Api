@@ -8,9 +8,7 @@ api_platform:
       - '%kernel.project_dir%/src/ApiPlatform/Dto'
   formats:
     json: ['application/json']
-    #jsonld: ['application/ld+json']
   docs_formats:
-    #jsonld: ['application/ld+json']
     jsonopenapi: ['application/vnd.openapi+json']
     html: ['text/html']
   error_formats:
@@ -24,7 +22,7 @@ api_platform:
   enable_docs: '%env(bool:APP_DEBUG)%'
   enable_swagger: '%env(bool:SWAGGER_ENABLED)%'
   enable_swagger_ui: '%env(bool:SWAGGER_ENABLED)%'
-  name_converter: 'Symfony\Component\Serializer\NameConverter\CamelCaseToSnakeCaseNameConverter'
+  name_converter: serializer.name_converter.camel_case_to_snake_case
 
 when@prod:
   api_platform:
