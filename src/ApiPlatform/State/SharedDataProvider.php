@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Put;
 use ApiPlatform\State\ProviderInterface;
 use App\Entity\SharedData;
 use App\Repository\SharedDataRepository;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
@@ -24,6 +25,7 @@ final class SharedDataProvider implements ProviderInterface
     public function __construct(
         private readonly SharedDataRepository $repository,
         private readonly AdminTokenExtractor $adminTokenExtractor,
+        #[Target('admin_token_failures')]
         private readonly RateLimiterFactoryInterface $adminTokenFailuresLimiter,
     ) {
     }

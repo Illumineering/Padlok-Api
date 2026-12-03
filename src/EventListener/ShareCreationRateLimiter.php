@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\EventListener;
 
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
@@ -22,6 +23,7 @@ final class ShareCreationRateLimiter
     public const string ROUTE = 'share_create';
 
     public function __construct(
+        #[Target('share_creation')]
         private readonly RateLimiterFactoryInterface $shareCreationLimiter,
     ) {
     }
