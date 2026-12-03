@@ -1,7 +1,8 @@
 doctrine_migrations:
-    enable_service_migrations: true
     migrations_paths:
-        'App\Migrations': '%kernel.project_dir%/src/Migrations'
+        # namespace is arbitrary but should be different from App\Migrations
+        # as migrations classes should NOT be autoloaded
+        'DoctrineMigrations': '%kernel.project_dir%/migrations'
     enable_profiler: false
     # MySQL/MariaDB implicitly commit on DDL, so wrapping a schema migration in
     # a transaction is a false promise: the commit issued afterwards targets an
